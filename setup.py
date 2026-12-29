@@ -1,6 +1,5 @@
 from setuptools import setup
 
-
 setup(
     name="Flask-Static-Digest",
     version="0.4.1",
