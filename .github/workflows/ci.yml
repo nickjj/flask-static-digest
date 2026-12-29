@@ -28,7 +28,7 @@ jobs:
       - name: "Lint code base"
         run: |
           flake8 .
-          black --check .
+          black --check --diff .
       - name: "Run test suite for gzip and brotli"
         run: |
           cd tests/example_app
