@@ -1,4 +1,15 @@
-# What is Flask-Static-Digest? ![CI](https://github.com/nickjj/flask-static-digest/workflows/CI/badge.svg?branch=master)
+# Flask-Static-Digest
+
+*This project has entered maintenance mode because it's been replaced by
+[Stampy](https://github.com/nickjj/stampy).*
+
+*Stampy works with any tech stack and is backwards compatible with this
+extension when it comes to your Jinja2 templates so you won't have to change
+anything other than your digest command! I've added a [Stampy vs
+Flask-Static-Digest](#stampy-vs-flask-static-digest) FAQ item for more
+details.*
+
+---
 
 It is a Flask extension that will help make your static files production ready
 with very minimal effort on your part. It does this by creating md5 tagged
@@ -83,6 +94,7 @@ Video](https://img.youtube.com/vi/-Xd84hlIjkI/0.jpg)](https://www.youtube.com/wa
   - [How do you use this extension with Docker?](#how-do-you-use-this-extension-with-docker)
   - [How do you use this extension with Heroku?](#how-do-you-use-this-extension-with-heroku)
   - [What about user uploaded files?](#what-about-user-uploaded-files)
+  - [Stampy vs Flask-Static-Digest?](#stampy-vs-flask-static-digest)
 - [About the author](#about-the-author)
 
 ## Installation
@@ -572,6 +584,34 @@ That final unique file name would be the md5 tagged version of the file that
 you created or the unique file name that your CDN returned back to you. I hope
 that clears up how to deal with user uploaded files and efficiently serving
 them!
+
+### Stampy vs Flask-Static-Digest
+
+There's nothing wrong with Flask-Static-Digest but over the years I found
+myself working with other web frameworks in addition to Flask and asset
+digesting is a common problem.
+
+I wrote [Stampy](https://github.com/nickjj/stampy) to solve the problem once in
+a fast compiled language (Go) that can be used anywhere.
+
+#### Key additions in Stampy
+
+- It's much faster and since it's a static binary it doesn't depend on spinning up your Flask app so you can run it in your assets build stage in Docker
+- Much improved filtering support with `--include` and `--exclude` for filtering directories, files and star glob patterns, it works like modern tools instead of only excluding file extensions like Flask-Static-Digest
+- You can customize the `--output` directory instead of it being tied into your Blueprint directory
+- Clean takes your manifest file into account making it safer and easier to delete stale assets in a cron job
+- You can customize the manifest file name and there's environment variables for each config option
+
+#### Trade-offs
+
+- Stampy currently doesn't support Brotli but honestly I never used this once in any project, technically it can be added but given only 1 person in 4 years asked for it, I left it out by default in Stampy
+- Flask-Static-Digest auto-discovered your Blueprints' static folders and provided `static_url_for`, Stampy does neither of these things but adding `static_url_for` on your own is only a few lines of code and truthfully this approach is better because it lets you 100% control how it works
+
+My [docker-flask-example](https://github.com/nickjj/docker-flask-example) has a
+fully working example using Stampy with optional CDN support. Here's the commit
+[showing the
+diff](https://github.com/nickjj/docker-flask-example/commit/5ed578390c500050e9522ab7f9dbf8233ca35f7f)
+which you can use as a migration guide (it'll take 5 minutes).
 
 ## About the author
 
