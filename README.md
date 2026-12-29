@@ -5,9 +5,9 @@
 
 *Stampy works with any tech stack and is backwards compatible with this
 extension when it comes to your Jinja2 templates so you won't have to change
-anything other than your digest command! I've added a [Stampy vs
-Flask-Static-Digest](#stampy-vs-flask-static-digest) FAQ item for more
-details.*
+anything other than your digest command if you migrate to Stampy! I've added a
+[Stampy vs Flask-Static-Digest](#stampy-vs-flask-static-digest) FAQ item for
+more details.*
 
 ---
 
